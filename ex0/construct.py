@@ -16,9 +16,11 @@ def main() -> None:
         print("SUCCESS: You are working in an isolated environment!")
         print("Safe to install reagents without affecting")
         print("the global system.")
-        packages_path = os.path.join(sys.prefix, "lib", version, "site-packages")
+        packages_path = os.path.join(
+            sys.prefix, "lib", version, "site-packages"
+        )
         print("Reagent installation path:")
-        print({packages_path})
+        print(f"{packages_path}")
     else:
         print("LABORATORY STATUS: You are working in the open")
         print(f"Current Python: {sys.executable}")
@@ -30,6 +32,7 @@ def main() -> None:
         print("source lab_env/bin/activate # On Unix")
         print("lab_env\\Scripts\\activate # On Windows")
         print("Then run this program again.")
+
 
 if __name__ == "__main__":
     main()
