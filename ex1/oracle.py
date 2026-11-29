@@ -4,7 +4,9 @@ from dotenv import load_dotenv
 
 def main() -> None:
     load_dotenv()
-    os.getenv("MATRIX_MODE")
+    mode: str = os.getenv("MATRIX_MODE", "development")
+    print(f"Mode: {mode}")
 
 
-if __name__ == "__main__"
+if __name__ == "__main__":
+    main()
