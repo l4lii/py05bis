@@ -18,7 +18,7 @@ def main() -> None:
     flag: bool = True
 
     matrix_mode: str | None = os.getenv("MATRIX_MODE", "development")
-    
+
     if matrix_mode == "development":
         flag = False
     elif matrix_mode == "production":
