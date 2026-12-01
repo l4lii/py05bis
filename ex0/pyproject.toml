@@ -1,6 +1,11 @@
-[project]
-name = ""
+[tool.poetry]
+name = "my-project"
 version = "0.1.0"
-description = ""
-requires-python = ">=3.10"
-dependencies =
+description = "need reagents... Lots of reagents."
+authors = [cmarino]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "3.11.15"
+numpy = ">=2.3.3"
+pandas = ">=2.3.3"

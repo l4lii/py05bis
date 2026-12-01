@@ -8,7 +8,6 @@ env_exists: bool = os.path.exists(".env")
 
 def main() -> None:
     env_variables: list[str] = [
-            "MATRIX_MODE",
             "DATABASE_URL",
             "API_KEY",
             "LOG_LEVEL",
@@ -17,7 +16,7 @@ def main() -> None:
 
     flag: bool = True
 
-    matrix_mode: str | None = os.getenv("MATRIX_MODE", "development")
+    matrix_mode: str = os.getenv("MATRIX_MODE", "development")
 
     if matrix_mode == "development":
         flag = False
@@ -26,14 +25,12 @@ def main() -> None:
     else:
         print("WARNING: MATRIX_MODE is not available")
 
+    print(f"Mode: {matrix_mode}")
+
     for variable in env_variables:
         value: str | None = os.getenv(variable)
         if not value:
             print(f"WARNING: {variable} is missing")
-            continue
-
-        if variable == "MATRIX_MODE":
-            print(f"Mode: {value}")
             continue
 
         if variable == "DATABASE_URL":
@@ -41,14 +38,11 @@ def main() -> None:
             continue
 
         if variable == "API_KEY":
-            if flag is False:
-                print("API Key: Authenticated")
-            else:
-                print(f"API Access: {value}")
+            print("API Access: Authenticated")
             continue
 
         if variable == "LOG_LEVEL":
-            print(f"Log level: {value}")
+            print(f"Log Level: {value}")
             continue
 
         if variable == "ZION_ENDPOINT":
