@@ -42,7 +42,10 @@ def main() -> None:
             continue
 
         if variable == "LOG_LEVEL":
-            print(f"Log Level: {value}")
+            if flag is False:
+                print("API Key: Authenticated")
+            else:
+                print(f"API Access: {value}")
             continue
 
         if variable == "ZION_ENDPOINT":

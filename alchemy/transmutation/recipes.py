@@ -1,9 +1,10 @@
-from ..elements import create_air
-from alchemy.potions import strength_potion
-from elements import create_fire
+from elements import create_fire as create_fire
+from ..elements import create_air as create_air
+from ..potions import strength_potion as strength_potion
 
 
 def lead_to_gold() -> str:
-    return ("Recipe transmuting Lead to Gold: "
-            f"brew '{create_air()}' and '{strength_potion()}' "
+    return ("Recipe transmuting Lead to Gold: brew"
+            f" '{create_air()}' and "
+            f"'{strength_potion()}' "
             f"mixed with '{create_fire()}'")
